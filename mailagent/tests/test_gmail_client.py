@@ -1,3 +1,5 @@
+import pydantic
+
 from main import gmail_client
 from tools import list_emails
 
@@ -12,5 +14,12 @@ async def test_gmail_client():
 
 
 async def test_list_emails():
-    await gmail_client()
-    await list_emails()
+    resource = await gmail_client()
+    emails = await list_emails(resource)
+
+    assert emails is not None
+    assert len(emails) > 0
+
+    for email in emails:
+        assert email.id is not None
+        assert isinstance(email, pydantic.BaseModel)

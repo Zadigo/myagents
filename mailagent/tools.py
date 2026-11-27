@@ -9,6 +9,7 @@ import pydantic
 from googleapiclient.discovery import Resource, build
 from googleapiclient.errors import HttpError
 
+from models import Email
 from typings import TypeTools
 
 
@@ -93,24 +94,28 @@ async def create_email(
         print(f"An error occurred: {error}")
 
 
-async def list_emails():
-    creds, _ = google.auth.default()
+async def list_emails(service: Resource) -> Sequence[Email]:
+    # creds, _ = google.auth.default()
 
     try:
-        service: Resource = build("gmail", "v1", credentials=creds)
+        # service: Resource = build("gmail", "v1", credentials=creds)
         results = (
             service.users().messages().list(userId="me", labelIds=["INBOX"]).execute()
         )
 
-        messages: list = results.get("messages", [])
+        messages: list[dict[str, str]] = results.get("messages", [])
 
         if not messages:
             return
+
+        email_messages: list[Email] = []
 
         for message in messages:
             msg = (
                 service.users().messages().get(userId="me", id=message["id"]).execute()
             )
+            email_messages.append(Email(**msg))
+        return email_messages
     except HttpError as e:
         print(f"An error occurred: {e}")
 

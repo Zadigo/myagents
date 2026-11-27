@@ -32,12 +32,12 @@ TOKEN_FILE = BASE_DIR / "oauthtoken.json"
 async def gmail_client() -> Resource:
     creds: Credentials | None = None
 
+    # Load existing user tokens if available
+    if TOKEN_FILE.exists():
+        creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
+        ENV(GOOGLE_APPLICATION_CREDENTIALS=str(TOKEN_FILE))
+        
     try:
-        # Load existing user tokens if available
-        if TOKEN_FILE.exists():
-            creds = Credentials.from_authorized_user_file(TOKEN_FILE, SCOPES)
-            ENV(GOOGLE_APPLICATION_CREDENTIALS=str(TOKEN_FILE))
-    except ValueError:
         # If there are no valid credentials, trigger the browser login flow
         if creds is None or not creds.valid:
             if creds and creds.expired and creds.refresh_token:
@@ -53,6 +53,8 @@ async def gmail_client() -> Resource:
                 # Save the credentials for future automated runs
                 async with aiofiles.open(TOKEN_FILE, "w") as token:
                     await token.write(creds.to_json())
+    except ValueError:
+        print("Invalid credentials")
 
     return build("gmail", "v1", credentials=creds)
 
