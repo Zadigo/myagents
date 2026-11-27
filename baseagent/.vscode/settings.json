@@ -1,0 +1,14 @@
+{
+    "python.testing.pytestArgs": [
+        ".",
+        "-v",
+        "--cov=.",
+        "--cov-report=markdown:baseagent-coverage.md",
+        "--cov-report=html:baseagent-coverage",
+        "--report-log=reports/reports.json",
+        "-s",
+        "-rapP",
+        "--durations=10",
+        "--durations-min=1.0",
+    ]
+}
