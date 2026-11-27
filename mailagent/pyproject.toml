@@ -8,7 +8,6 @@ dependencies = [
     "aiofiles>=25.1.0",
     "google-api-python-client>=2.202.0",
     "google-auth-oauthlib>=1.5.0",
-    "pyairtable>=3.5.1",
     "turboenv>=0.2.0a3",
 ]
 
