@@ -1,0 +1,23 @@
+[project]
+name = "mailagent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "aiofiles>=25.1.0",
+    "google-api-python-client>=2.202.0",
+    "google-auth-oauthlib>=1.5.0",
+    "pyairtable>=3.5.1",
+    "turboenv>=0.2.0a3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-aio>=2.1.7",
+    "pytest-cov>=7.1.0",
+    "pytest-reportlog>=1.0.0",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.17.6",
+]
